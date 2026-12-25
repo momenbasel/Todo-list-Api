@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My tasks</title>
+  <link rel="stylesheet" href="/assets/tasks.css">
+  <script defer src="/assets/tasks.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>My tasks</h1><span id="summary"></span></header>
+    <progress id="progress" max="1" value="0" aria-label="Task completion"></progress>
+    <form id="create">
+      <input id="title" aria-label="New task" placeholder="New task" required maxlength="240" autocomplete="off">
+      <button class="primary">Add task</button>
+    </form>
+    <div class="tools">
+      <div role="group" aria-label="Show tasks">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="open" aria-pressed="false">Open</button>
+        <button data-filter="done" aria-pressed="false">Done</button>
+      </div>
+      <input type="search" id="search" placeholder="Find a task" aria-label="Find a task">
+    </div>
+    <p id="status" role="status">Loading tasks…</p>
+    <button id="retry" hidden>Try again</button>
+    <ul id="tasks" aria-label="Tasks"></ul>
+    <template id="row">
+      <li><label><input type="checkbox"><span></span></label><button class="delete">Delete</button></li>
+    </template>
+    <noscript>Enable JavaScript to manage tasks.</noscript>
+  </main>
+</body>
+</html>

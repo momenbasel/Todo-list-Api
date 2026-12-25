@@ -1,0 +1,34 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172c2a;
+  background: #f5f7f6;
+  accent-color: #096459;
+}
+* { box-sizing: border-box; }
+main { width: min(100% - 32px, 640px); margin: clamp(32px, 10vh, 112px) auto; }
+header, form, .tools, li, label { display: flex; align-items: center; gap: 12px; }
+header, .tools, li { justify-content: space-between; }
+h1 { margin: 0; font-size: clamp(26px, 6vw, 36px); letter-spacing: -.03em; }
+#summary, #status { color: #4a6460; font-variant-numeric: tabular-nums; }
+progress { display: block; width: 100%; height: 10px; margin: 8px 0 32px; }
+input, button { font: inherit; color: inherit; border: 1px solid #becdc9; background: white; border-radius: 9px; min-width: 0; padding: 10px 14px; }
+button { cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #168077; outline-offset: 3px; }
+#title, label { flex: 1; }
+.primary { background: #096459; color: white; border-color: #096459; }
+.tools { margin: 28px 0 12px; flex-wrap: wrap; }
+.tools button, .delete { border: 0; background: transparent; padding: 8px 12px; font-size: .9rem; }
+.tools button[aria-pressed=true] { color: #075048; background: #d3ebe4; }
+#search { padding: 7px 12px; max-width: 100%; }
+ul { padding: 0; list-style: none; }
+li { padding: 14px 0; border-top: 1px solid #d5dfdc; }
+label { min-width: 0; cursor: pointer; overflow-wrap: anywhere; }
+input[type=checkbox] { margin: 0; flex: none; width: 20px; height: 20px; }
+:checked + span { color: #53706a; text-decoration: line-through; }
+.delete { color: #9c302a; }
+button:hover { text-decoration: underline; }
+@media (max-width: 520px) {
+  #search { width: 100%; }
+  .tools button, .delete { min-height: 44px; }
+}

@@ -1,7 +1,7 @@
 var Todos = require('../models/todoModel');
 
 module.exports = function(app){
-  app.get('/api/setupTodos', function(req,res){
+  app.get('/api/setupTodos', async function(req,res){
       //seed data
       var starterTodos = [
         {
@@ -22,8 +22,10 @@ module.exports = function(app){
         hasAttachment:false
       }
     ]
-    Todos.create(starterTodos, function(err,results){
-      res.send(results);
-    });
+    try {
+      res.send(await Todos.create(starterTodos));
+    } catch {
+      res.status(500).json({ error: 'Could not create example tasks.' });
+    }
   });
 };
